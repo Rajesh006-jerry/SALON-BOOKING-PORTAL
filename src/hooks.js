@@ -9,6 +9,9 @@ export function useScroll(cb) {
     run();
     addEventListener("scroll", run, { passive: true });
     addEventListener("resize", run);
-    return () => { removeEventListener("scroll", run); removeEventListener("resize", run); };
+    return () => {
+      removeEventListener("scroll", run);
+      removeEventListener("resize", run);
+    };
   }, []);
 }
