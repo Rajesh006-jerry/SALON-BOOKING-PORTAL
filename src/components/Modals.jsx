@@ -23,7 +23,7 @@ const SORTED_COUNTRIES = [...COUNTRIES].sort((a, b) =>
 );
 
 /** Native <dialog> controlled by the app-level `modal` state. */
-function Modal({ name, className = "", children }) {
+export function Modal({ name, className = "", children }) {
   const { modal, closeModal } = useApp();
   const ref = useRef(null);
   const open = modal === name;
@@ -48,7 +48,7 @@ function Modal({ name, className = "", children }) {
   );
 }
 
-const CloseButton = ({ name }) => {
+export const CloseButton = ({ name }) => {
   const { closeModal } = useApp();
   return (
     <button
@@ -74,7 +74,7 @@ function Field({ id, label, error, hint, full, children }) {
   );
 }
 
-function BookingBody({ service, salon }) {
+function BookingBody({ service, salon, preset = {} }) {
   const { config, bookings, addBooking, openHistory, openBooking, showToast } =
     useApp();
   const initial = () => ({
@@ -83,14 +83,14 @@ function BookingBody({ service, salon }) {
     countryCode: defaultCountryCode(COUNTRIES),
     phone: "",
     service,
-    stylist: "",
-    date: "",
+    stylist: preset.stylist || "",
+    date: preset.date || "",
     visitType: "In-salon visit",
     details: "",
   });
   const [v, setV] = useState(initial);
   const [errors, setErrors] = useState({});
-  const [time, setTime] = useState("");
+  const [time, setTime] = useState(preset.time || "");
   const [note, setNote] = useState("");
   const [done, setDone] = useState(null);
   const [couponInput, setCouponInput] = useState("");
@@ -559,7 +559,7 @@ export function BookingModal() {
         <BookingBody
           key={bookingCtx.key}
           service={bookingCtx.service}
-          salon={bookingCtx.salon}
+          salon={bookingCtx.salon} preset={bookingCtx.preset}
         />
       </div>
     </Modal>
@@ -660,9 +660,7 @@ export function HistoryModal() {
           >
             New booking →
           </button>
-          <button className="desk-btn" type="button" onClick={openDesk}>
-            Salon desk
-          </button>
+          
           <button
             className="hist-clear"
             type="button"
