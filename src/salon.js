@@ -1,15 +1,9 @@
 import { BLOCK_PER_SALON, U } from "./utils.js";
 import { TIMES } from "./data.js";
 
-const KEY = "salonbookConfig";
+const KEY = "salonbookConfig3";
 const S = (name, mins, price) => ({ name, mins, price });
-const T = (name, skill) => ({
-  name,
-  skill,
-  start: "09:00",
-  end: "21:00",
-  off: -1,
-});
+const T = (name, gender, skill, exp, rating, does) => ({ name, gender, skill, exp, rating, does, photo: "", start: "09:00", end: "21:00", off: -1 });
 export const DEFAULTS = {
   // sample durations and prices, editable in the salon desk
   services: [
@@ -25,9 +19,13 @@ export const DEFAULTS = {
     S("Other / Not sure yet", 60, 500),
   ],
   stylists: [
-    T("Anu", "Cuts and colour"),
-    T("Karthik", "Beard and grooming"),
-    T("Meena", "Skin, spa and bridal"),
+    T("Arjun", "Male", "Haircuts and styling", 8, 4.9, "Hair|Other"),
+    T("Karthik", "Male", "Beard and grooming", 6, 4.8, "Beard|Groom|Hair"),
+    T("Vikram", "Male", "Skincare and spa", 5, 4.7, "Skin|Spa|Groom|Nails|Other"),
+    T("Rahul", "Male", "Colour and party looks", 7, 4.8, "Hair|Color|Bridal"),
+    T("Anu", "Female", "Cuts and colour", 9, 4.9, "."),
+    T("Meena", "Female", "Skin, spa and bridal", 10, 4.9, "."),
+    T("Divya", "Female", "Nails and makeup", 4, 4.7, "."),
   ],
 };
 export const loadConfig = () => {

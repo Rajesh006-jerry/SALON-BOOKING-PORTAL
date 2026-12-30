@@ -1,14 +1,14 @@
 import { useRef } from "react";
 import { useApp } from "../AppContext.jsx";
 import { useScroll } from "../hooks.js";
-import { DISTRICTS } from "../data.js";
+import { Finder } from "./Flow.jsx";
 
 const reduce =
   typeof matchMedia !== "undefined" &&
   matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export default function Hero() {
-  const { district, chooseDistrict, openBooking, gotoSalons } = useApp();
+  const { openBooking, gotoSalons } = useApp();
   const bgRef = useRef(null);
 
   // parallax on the hero background (DOM write, so scrolling doesn't re-render React)
@@ -38,37 +38,10 @@ export default function Hero() {
             <button className="btn btn-gold" onClick={() => openBooking()}>
               Book an Appointment <span>→</span>
             </button>
-            <a className="btn btn-outline" href="#salons" onClick={gotoSalons}>
-              Explore Salons <span>→</span>
-            </a>
+            
           </div>
 
-          <div className="district-box">
-            <label htmlFor="districtSelect">
-              Find the best salons in your district
-            </label>
-            <div className={`district-field ${district ? "" : "is-empty"}`}>
-              <span className="pin" aria-hidden="true">
-                ⌖
-              </span>
-              <select
-                id="districtSelect"
-                aria-label="Select your district"
-                value={district}
-                onChange={(e) =>
-                  e.target.value && chooseDistrict(e.target.value)
-                }
-              >
-                <option value="">Select your district</option>
-                {Object.keys(DISTRICTS).map((n) => (
-                  <option key={n}>{n}</option>
-                ))}
-              </select>
-            </div>
-            <p className="district-hint">
-              Choose a district to explore its top-rated salon listings.
-            </p>
-          </div>
+          <Finder />
 
           <ul className="hero-trust">
             <li>
@@ -97,7 +70,7 @@ export default function Hero() {
       </p>
       <a
         className="scroll-cue"
-        href="#salons"
+        href="#stylists"
         aria-label="Scroll down"
         onClick={gotoSalons}
       >

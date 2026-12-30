@@ -5,7 +5,7 @@ import { statusOf } from "../utils.js";
 
 const LINKS = [
   ["top", "Home"],
-  ["salons", "Browse Salons"],
+  ["stylists", "Our Stylists"],
   ["services", "Services"],
   ["about", "About Us"],
   ["footer", "Contact"],
@@ -35,7 +35,7 @@ export function ToTop() {
 }
 
 export default function Header() {
-  const { bookings, openHistory, gotoSalons } = useApp();
+  const { bookings, openHistory, openLogin, gotoSalons } = useApp();
   const [menu, setMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("top");
@@ -89,8 +89,8 @@ export default function Header() {
             </a>
           ))}
         </div>
-        <button
-          className="hist-btn"
+        <button type="button" className="login-btn" onClick={openLogin}>Account</button>
+        <button className="hist-btn"
           aria-label="Open my booking history"
           onClick={openHistory}
         >

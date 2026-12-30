@@ -2839,3 +2839,50 @@ img {
   background: #ece8e2;
   color: #5e5144;
 }
+
+.finder{display:grid;gap:10px;max-width:450px;margin-top:22px}
+.seg{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+.seg button,.login-btn{border:1px solid var(--gold);background:transparent;color:inherit;border-radius:30px;padding:9px 18px;font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:#1b1510}
+.login-btn{color:var(--gold)}
+.finder select,.modal-card>select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line)}
+.team-title{text-align:center;font-family:"Playfair Display",serif;font-size:32px}
+.sty-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:14px 0}
+.sty-card{flex:0 1 230px;background:var(--ink);color:#fff;border:1px solid rgba(238,189,112,.35);border-radius:var(--r);padding:20px;text-align:center}
+.sty-card.on{border:2px solid var(--gold)}
+.sty-card h3{margin:10px 0 4px}.sty-card p{margin:0 0 8px;font-size:13px;color:#d9cfc2}
+.ava{display:inline-grid;place-items:center;width:84px;height:84px;border-radius:50%;object-fit:cover;background:var(--gold);color:#1b1510;font:700 32px "Playfair Display",serif}
+@media(max-width:900px){.login-btn{padding:8px 12px;font-size:12px}.sty-card{flex-basis:140px;padding:14px}}
+.chat{max-width:720px}
+.chat-log{height:240px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.chat-log p{width:fit-content;max-width:85%;margin:0 0 10px;padding:10px 14px;border-radius:14px;background:#f3e3cc;font-size:14px;line-height:1.5}
+.chat-log p.me{margin-left:auto;background:var(--ink);color:#fff}
+.chat-quick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chat form{display:flex;gap:8px}
+.chat input{flex:1;min-width:0;padding:12px;border-radius:30px;border:1px solid var(--line)}
+
+.login-page{min-height:100vh;display:grid;grid-template-columns:1fr;background:var(--login-bg) center 37%/cover no-repeat,#0c0a08}
+.login-words{display:none}
+.login-side{display:grid;place-items:center}
+.login-card{margin:24px 0}
+.login-card{width:calc(100% - 48px);max-width:440px;background:rgba(20,13,8,.94);color:#f7efe4;border:1px solid #d49b62;border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.login-card h1{font-family:"Playfair Display",serif;font-size:38px;color:#e6ae72;text-align:center;margin:0}
+.login-card>p{text-align:center;margin:4px 0 12px;color:#d9cfc2}
+.login-card .seg{justify-content:center}
+.login-card form{display:grid;gap:12px}
+.login-card label{color:#e8dccb;margin:0}
+.login-card input,.login-card select{background:rgba(255,255,255,.07);border-color:rgba(212,155,98,.55);color:#fff;outline-color:#e6ae72}
+.login-card select option{color:#1b1510}
+.login-card .desk-btn{background:transparent;border:1px solid #d49b62;color:#e6ae72;border-radius:30px;padding:11px}
+@media(max-width:900px){.login-page{grid-template-columns:1fr;align-content:start;background:#0c0a08}.login-words{display:block;aspect-ratio:1024/760;background:var(--login-bg) center 40%/cover no-repeat}.login-side{justify-items:center;padding:0}}
+.login-card [role=alert]{margin:0;text-align:center;font-size:14px}
+
+.staff-page{max-width:860px;margin:0 auto;padding:24px 16px}
+.staff-head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.staff-head h1{font-family:"Playfair Display",serif;font-size:28px;margin:0}
+.staff-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px}
+.staff-box h2{font-size:20px;margin:0 0 10px}
+.staff-box .desk-row input,.staff-box .desk-row select{padding:8px;border:1px solid var(--line);border-radius:8px}
+.att-scroll{overflow-x:auto}
+.att-table{width:100%;border-collapse:collapse;font-size:14px}
+.att-table th,.att-table td{text-align:left;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}

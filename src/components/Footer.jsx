@@ -40,8 +40,8 @@ export default function Footer() {
         <nav className="footer-column" aria-label="Quick links">
           <h3>Quick Links</h3>
           <a href="#top">Home</a>
-          <a href="#salons" onClick={gotoSalons}>
-            Browse Salons
+          <a href="#stylists" onClick={gotoSalons}>
+            Our Stylists
           </a>
           <a href="#services">Services</a>
           <a href="#about">About Us</a>

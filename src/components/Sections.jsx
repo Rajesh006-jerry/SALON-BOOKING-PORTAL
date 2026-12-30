@@ -35,7 +35,7 @@ export function Services() {
       <Heading>Popular Services</Heading>
       <div className="service-grid">
         {SERVICES.map((s, i) => {
-          const go = () => openBooking(s.service);
+          const go = () => openBooking(s.service, undefined, undefined, s.forWho === "men" ? "Male" : "Female");
           return (
             <Reveal
               as="article"
@@ -54,9 +54,7 @@ export function Services() {
               }}
             >
               <div className="svc-img">
-                <span className={`svc-for ${s.forWho}`}>
-                  For {s.forWho === "men" ? "Men" : "Women"}
-                </span>
+                
                 <Img src={s.img} fallbacks={s.fb} alt={s.alt} />
               </div>
               <div className="service-info">
@@ -79,10 +77,10 @@ export function Services() {
 const STEPS = [
   {
     num: "01",
-    title: "Find Your Salon",
-    text: "Browse verified salons near you by rating, price, and services.",
+    title: "Find Your Stylist",
+    text: "Choose a stylist by specialization and rating.",
     list: [
-      "Filter by men, women or unisex",
+      "Filter by service",
       "Compare real customer reviews",
       "See clear prices up front",
     ],
@@ -97,11 +95,10 @@ const STEPS = [
   },
   {
     num: "02",
-    title: "Pick a Time & Stylist",
-    text: "View real-time availability, choose your preferred specialist, and select a slot.",
+    title: "Pick your time",
+    text: "View real-time availability and select a slot.",
     list: [
       "Live slots, no phone calls",
-      "Choose your favourite stylist",
       "Add multiple services in one visit",
     ],
     tag: "Live availability",

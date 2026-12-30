@@ -3,25 +3,26 @@ import { AppContext } from "./AppContext.jsx";
 import { DISTRICTS } from "./data.js";
 import { STORE_KEY, store } from "./utils.js";
 import { loadConfig, saveConfig } from "./salon.js";
-import { CustomerReviews, Desk } from "./components/Manage.jsx";
+import { CustomerReviews } from "./components/Manage.jsx";
 import Header, { ProgressBar, ToTop } from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
-import Salons from "./components/Salons.jsx";
+import Chat from "./components/Chat.jsx";
+import { Finder, Team, Picker, LoginPage, Account } from "./components/Flow.jsx";
 import {
   Services,
   HowItWorks,
   Care,
   Offers,
   Reviews,
-  Faq,
   Partner,
 } from "./components/Sections.jsx";
+import { readUser, saveUser } from "./components/Extra.jsx";
+import StaffPage from "./components/Staff.jsx";
 import Footer from "./components/Footer.jsx";
 import {
   BookingModal,
   HistoryModal,
   PartnerModal,
-  DeskModal,
 } from "./components/Modals.jsx";
 
 export default function App() {
@@ -37,6 +38,19 @@ export default function App() {
     service: "",
     salon: "Any top-rated salon",
   });
+  const [user, setUser] = useState(readUser);
+  const login = (me) => {
+    const next = { role: "Customer", ...me };
+    saveUser(next);
+    setUser(next);
+    history.replaceState(null, "", location.pathname);
+    scrollTo(0, 0);
+  };
+  const logout = () => {
+    saveUser(null);
+    setModal(null);
+    setUser(null);
+  };
   const [district, setDistrict] = useState("");
   const [toast, setToast] = useState({ msg: "", show: false });
   const toastTimer = useRef();
@@ -72,8 +86,19 @@ export default function App() {
     persist(store.all().map((b) => (b.id === id ? { ...b, ...patch } : b)));
   const clearBookings = () => persist([]);
 
-  const openBooking = (service = "", salon = "Any top-rated salon") => {
-    setBookingCtx((c) => ({ key: c.key + 1, service, salon }));
+  const [pick, setPick] = useState({ key: 0, service: "", stylist: "" });
+  const openPicker = (service = "", stylist = "", gender = "") => {
+    setPick(p => ({ key: p.key + 1, service, stylist, gender }));
+    setModal("pick");
+  };
+  const openBooking = (service = "", salon = "Any top-rated salon", preset, gender) => {
+    if (!preset) {
+      if (service) return openPicker(service, "", gender);
+      setModal(null);
+      setTimeout(() => document.getElementById("services")?.scrollIntoView({ behavior: "smooth" }), 0);
+      return;
+    }
+    setBookingCtx(c => ({ key: c.key + 1, service, salon, preset }));
     setModal("booking");
   };
   const openHistory = () => setModal("history");
@@ -94,21 +119,11 @@ export default function App() {
   };
 
   // "Browse Salons" links: until a district is picked, send the visitor to the district picker instead
-  const gotoSalons = (e) => {
-    if (district) return;
-    e.preventDefault();
-    scrollTo({ top: 0, behavior: "smooth" });
-    setTimeout(
-      () =>
-        document
-          .getElementById("districtSelect")
-          ?.focus({ preventScroll: true }),
-      400,
-    );
-    showToast("Choose your district to see its top salons");
-  };
+  const gotoSalons = () => {};
 
   const ctx = {
+    user, logout,
+    pick, openPicker, openLogin: () => setModal("login"),
     bookings,
     addBooking,
     cancelBooking,
@@ -129,31 +144,39 @@ export default function App() {
     showToast,
   };
 
+  if (!user) return <LoginPage stylists={config.stylists} onLogin={login} />;
+
+  if (user.role !== "Customer")
+    return (
+      <AppContext.Provider value={ctx}>
+        <StaffPage />
+      </AppContext.Provider>
+    );
+
   return (
     <AppContext.Provider value={ctx}>
       <ProgressBar />
       <Header />
       <main>
         <Hero />
-        <Salons />
         <Services />
         <HowItWorks />
         <Care />
         <Offers />
         <Reviews />
         <CustomerReviews />
-        <Faq />
         <Partner />
+        <Team />
+        <Chat />
       </main>
       <Footer />
       <ToTop />
 
       <BookingModal />
+      <Picker />
+      <Account />
       <HistoryModal />
       <PartnerModal />
-      <DeskModal>
-        <Desk />
-      </DeskModal>
 
       <div
         className={`toast ${toast.show ? "show" : ""}`}
